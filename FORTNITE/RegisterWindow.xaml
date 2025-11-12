@@ -1,0 +1,132 @@
+<Window x:Class="FORTNITE.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Epic Register" Height="540" Width="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B0B0B"
+        FontFamily="Segoe UI">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <!-- Logo estilo Epic Games -->
+            <Border Background="Black"
+                    CornerRadius="6"
+                    Padding="10,6"
+                    Width="160"
+                    HorizontalAlignment="Center">
+                <TextBlock Text="EPIC GAMES"
+                           Foreground="White"
+                           FontWeight="Bold"
+                           FontSize="14"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"/>
+            </Border>
+
+            <!-- Tarjeta de registro -->
+            <Border Background="#141414"
+                    CornerRadius="8"
+                    Padding="22"
+                    Width="360"
+                    Margin="0,16,0,0"
+                    BorderBrush="#222"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Crea tu cuenta"
+                               Foreground="White"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12"/>
+
+                    <!-- Nombre de usuario -->
+                    <TextBlock Text="Nombre de usuario"
+                               Foreground="#B3B3B3"
+                               FontSize="12"
+                               Margin="4,0,0,4"/>
+                    <TextBox x:Name="txtUsername"
+                             Height="40"
+                             Background="#1E1E1E"
+                             Foreground="White"
+                             BorderBrush="#333"
+                             Padding="10"
+                             Margin="0,0,0,10"/>
+
+                    <!-- Correo electrónico -->
+                    <TextBlock Text="Correo electrónico"
+                               Foreground="#B3B3B3"
+                               FontSize="12"
+                               Margin="4,0,0,4"/>
+                    <TextBox x:Name="txtEmail"
+                             Height="40"
+                             Background="#1E1E1E"
+                             Foreground="White"
+                             BorderBrush="#333"
+                             Padding="10"
+                             Margin="0,0,0,10"/>
+
+                    <!-- Contraseña -->
+                    <TextBlock Text="Contraseña"
+                               Foreground="#B3B3B3"
+                               FontSize="12"
+                               Margin="4,0,0,4"/>
+                    <PasswordBox x:Name="pbPassword"
+                                 Height="40"
+                                 Background="#1E1E1E"
+                                 Foreground="White"
+                                 BorderBrush="#333"
+                                 Padding="10"
+                                 Margin="0,0,0,10"/>
+
+                    <!-- Confirmar contraseña -->
+                    <TextBlock Text="Confirmar contraseña"
+                               Foreground="#B3B3B3"
+                               FontSize="12"
+                               Margin="4,0,0,4"/>
+                    <PasswordBox x:Name="pbConfirmPassword"
+                                 Height="40"
+                                 Background="#1E1E1E"
+                                 Foreground="White"
+                                 BorderBrush="#333"
+                                 Padding="10"
+                                 Margin="0,0,0,8"/>
+
+                    <!-- Aceptar términos -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6,0,6">
+                        <CheckBox x:Name="chkAgree" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock Foreground="#B3B3B3" FontSize="12" TextWrapping="Wrap" Width="280">
+                            Acepto los <Run Foreground="#58A6FF">Términos y Condiciones</Run> y la Política de Privacidad.
+                        </TextBlock>
+                    </StackPanel>
+
+                    <!-- Botón Registrarse -->
+                    <Button x:Name="btnRegister"
+                            Content="Crear cuenta"
+                            Width="320"
+                            Height="44"
+                            Margin="0,8,0,6"
+                            Background="Black"
+                            Foreground="White"
+                            BorderBrush="#444"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"/>
+
+                    <!-- Separador -->
+                    <Separator Margin="0,8,0,8" Background="#232323"/>
+
+                    <!-- Pie: enlace a iniciar sesión -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Foreground="#7A7A7A" FontSize="12">¿Ya tienes cuenta?</TextBlock>
+                        <TextBlock Margin="6,0,0,0">
+                            <Hyperlink Foreground="#58A6FF" Cursor="Hand">Inicia sesión</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <!-- Nota legal pequeña -->
+                    <TextBlock Text="Al crear una cuenta aceptas las normas de la comunidad de Epic Games."
+                               Foreground="#7A7A7A"
+                               FontSize="11"
+                               Margin="0,12,0,0"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>

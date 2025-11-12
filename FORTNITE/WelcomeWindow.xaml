@@ -1,0 +1,128 @@
+<Window x:Class="FORTNITE.WelcomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Bienvenido - Epic Games" Height="380" Width="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B0B0B"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <!-- Estilo de botones temático -->
+        <Style x:Key="EpicButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="MinWidth" Value="150"/>
+            <Setter Property="Background" Value="#0F0F0F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#2A2A2A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1F1F1F"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#0D0D0D"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#444"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Estilo de botón secundario transparente -->
+        <Style x:Key="EpicGhostButton" TargetType="Button" BasedOn="{StaticResource EpicButtonStyle}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="#2B2B2B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#161616"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="360">
+            <!-- Logo -->
+            <Border Background="Black"
+                    CornerRadius="6"
+                    Padding="10,6"
+                    Width="160"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,12">
+                <TextBlock Text="EPIC GAMES"
+                           Foreground="White"
+                           FontWeight="Bold"
+                           FontSize="14"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"/>
+            </Border>
+
+            <!-- Tarjeta principal -->
+            <Border Background="#141414"
+                    CornerRadius="8"
+                    Padding="20"
+                    BorderBrush="#222"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Bienvenido a Epic Games"
+                               Foreground="White"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Gestiona tu perfil desde aquí"
+                               Foreground="#B3B3B3"
+                               FontSize="12"
+                               Margin="0,0,0,14"/>
+
+                    <!-- Grid 2x2 con los botones (WPF compatible) -->
+                    <Grid Margin="0,0,0,6">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button x:Name="btnCrearPerfil" Style="{StaticResource EpicButtonStyle}"
+                                Grid.Row="0" Grid.Column="0" Margin="0,0,12,12" HorizontalAlignment="Stretch" Content="Crear perfil"/>
+                        <Button x:Name="btnVerPerfil" Style="{StaticResource EpicButtonStyle}"
+                                Grid.Row="0" Grid.Column="1" Margin="0,0,0,12" HorizontalAlignment="Stretch" Content="Ver perfil"/>
+                        <Button x:Name="btnBorrarPerfil" Style="{StaticResource EpicButtonStyle}"
+                                Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" HorizontalAlignment="Stretch" Content="Borrar perfil"/>
+                        <Button x:Name="btnCerrarSesion" Style="{StaticResource EpicGhostButton}"
+                                Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" HorizontalAlignment="Stretch" Content="Cerrar sesión"/>
+                    </Grid>
+
+                    <!-- Nota debajo de botones -->
+                    <TextBlock Text="Recuerda mantener tu cuenta segura. Nunca compartas tu contraseña."
+                               Foreground="#7A7A7A"
+                               FontSize="11"
+                               TextWrapping="Wrap"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,118 @@
+<Window x:Class="FORTNITE.ViewProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Perfil - Epic Games" Height="520" Width="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B0B0B"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style x:Key="EpicButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="Background" Value="#0F0F0F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#2A2A2A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1F1F1F"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#0D0D0D"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#444"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LabelValueStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#DADADA"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style x:Key="LabelTitleStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#9B9B9B"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="360">
+            <!-- Logo -->
+            <Border Background="Black" CornerRadius="6" Padding="10,6" Width="160" HorizontalAlignment="Center" Margin="0,0,0,12">
+                <TextBlock Text="EPIC GAMES" Foreground="White" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center" TextAlignment="Center"/>
+            </Border>
+
+            <!-- Tarjeta de perfil -->
+            <Border Background="#141414" CornerRadius="8" Padding="20" BorderBrush="#222" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Tu perfil" Foreground="White" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <TextBlock Text="Mira y gestiona los datos de tu cuenta" Foreground="#B3B3B3" FontSize="12" Margin="0,0,0,14"/>
+
+                    <!-- Encabezado: avatar y nombre -->
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Avatar -->
+                        <Border Grid.Column="0" Width="80" Height="80" Background="#101010" CornerRadius="8" BorderBrush="#2A2A2A" BorderThickness="1">
+                            <Viewbox>
+                                <TextBlock Text="Avatar" Foreground="#7A7A7A" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12"/>
+                            </Viewbox>
+                        </Border>
+
+                        <!-- Datos principales -->
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="lblDisplayName" Text="Nombre Visible" Style="{StaticResource LabelValueStyle}" FontWeight="SemiBold" FontSize="16"/>
+                            <TextBlock x:Name="lblUsername" Text="@usuario123" Foreground="#9B9B9B" FontSize="12" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Datos adicionales -->
+                    <StackPanel Margin="0,0,0,6">
+                        <TextBlock Text="Correo electronico" Style="{StaticResource LabelTitleStyle}" Margin="0,6,0,2"/>
+                        <TextBlock x:Name="lblEmail" Text="usuario@ejemplo.com" Style="{StaticResource LabelValueStyle}"/>
+
+                        <TextBlock Text="Fecha de registro" Style="{StaticResource LabelTitleStyle}" Margin="0,10,0,2"/>
+                        <TextBlock x:Name="lblJoined" Text="1 de enero de 2025" Style="{StaticResource LabelValueStyle}"/>
+
+                        <TextBlock Text="Preferencias" Style="{StaticResource LabelTitleStyle}" Margin="0,10,0,2"/>
+                        <TextBlock x:Name="lblPrefs" Text="Recibir novedades: Sí" Style="{StaticResource LabelValueStyle}"/>
+                    </StackPanel>
+
+                    <!-- Botones de acción -->
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0" HorizontalAlignment="Left">
+                        <Button x:Name="btnEditProfile" Content="Editar perfil" Style="{StaticResource EpicButtonStyle}" Width="140"/>
+                        <Button x:Name="btnDeleteProfile" Content="Eliminar perfil" Style="{StaticResource EpicButtonStyle}" Width="140" Margin="12,0,0,0"/>
+                    </StackPanel>
+
+                    <Button x:Name="btnBack" Content="Volver" Background="Transparent" BorderBrush="#2B2B2B" Foreground="White" Height="38" Margin="0,12,0,0" />
+
+                    <!-- Nota -->
+                    <TextBlock Text="Mantén tus datos actualizados y seguros." Foreground="#7A7A7A" FontSize="11" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,105 @@
+﻿<Window x:Class="FORTNITE.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Epic Login" Height="420" Width="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B0B0B"
+        FontFamily="Segoe UI">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <!-- Logo estilo Epic Games -->
+            <Border Background="Black"
+                    CornerRadius="6"
+                    Padding="10,6"
+                    Width="160"
+                    HorizontalAlignment="Center">
+                <TextBlock Text="EPIC GAMES"
+                           Foreground="White"
+                           FontWeight="Bold"
+                           FontSize="14"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"/>
+            </Border>
+
+            <!-- Tarjeta de login -->
+            <Border Background="#141414"
+                    CornerRadius="8"
+                    Padding="22"
+                    Width="360"
+                    Margin="0,16,0,0"
+                    BorderBrush="#222"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Inicia sesión"
+                               Foreground="White"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12"/>
+
+                    <!-- Email -->
+                    <TextBlock Text="Correo electrónico"
+                               Foreground="#B3B3B3"
+                               FontSize="12"
+                               Margin="4,0,0,4"/>
+                    <TextBox x:Name="txtEmail"
+                             Height="40"
+                             Background="#1E1E1E"
+                             Foreground="White"
+                             BorderBrush="#333"
+                             Padding="10"
+                             Margin="0,0,0,10"/>
+
+                    <!-- Password -->
+                    <TextBlock Text="Contraseña"
+                               Foreground="#B3B3B3"
+                               FontSize="12"
+                               Margin="4,0,0,4"/>
+                    <PasswordBox x:Name="pbPassword"
+                                 Height="40"
+                                 Background="#1E1E1E"
+                                 Foreground="White"
+                                 BorderBrush="#333"
+                                 Padding="10"
+                                 Margin="0,0,0,8"/>
+
+                    <!-- Enlace recuperar contraseña -->
+                    <TextBlock HorizontalAlignment="Right" Margin="0,0,0,8">
+                        <Hyperlink Foreground="#58A6FF" Cursor="Hand">
+                            ¿Has olvidado tu contraseña?
+                        </Hyperlink>
+                    </TextBlock>
+
+                    <!-- Botones -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,8,0,0">
+                        <Button x:Name="btnLogin"
+                                Content="Iniciar sesión"
+                                Width="160"
+                                Height="38"
+                                Background="Black"
+                                Foreground="White"
+                                BorderBrush="#444"
+                                FontWeight="SemiBold"
+                                Cursor="Hand"/>
+                        <Button x:Name="btnRegister"
+                                Content="Registrarse"
+                                Width="140"
+                                Height="38"
+                                Margin="12,0,0,0"
+                                Background="Transparent"
+                                Foreground="White"
+                                BorderBrush="#555"
+                                BorderThickness="1"
+                                Cursor="Hand"/>
+                    </StackPanel>
+
+                    <!-- Pie: texto pequeño -->
+                    <TextBlock Text="Al iniciar sesión aceptas los términos de Epic Games."
+                               Foreground="#7A7A7A"
+                               FontSize="11"
+                               Margin="0,12,0,0"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,167 @@
+<Window x:Class="FORTNITE.CreateProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Crear perfil - Epic Games" Height="600" Width="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B0B0B"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <!-- Estilos reutilizables -->
+        <Style x:Key="EpicButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="MinWidth" Value="140"/>
+            <Setter Property="Background" Value="#0F0F0F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#2A2A2A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1F1F1F"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#0D0D0D"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#444"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="EpicGhostButton" TargetType="Button" BasedOn="{StaticResource EpicButtonStyle}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="#2B2B2B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#161616"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#1E1E1E"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#333"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Background" Value="#1E1E1E"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#333"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="360">
+            <!-- Logo -->
+            <Border Background="Black"
+                    CornerRadius="6"
+                    Padding="10,6"
+                    Width="160"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,12">
+                <TextBlock Text="EPIC GAMES"
+                           Foreground="White"
+                           FontWeight="Bold"
+                           FontSize="14"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"/>
+            </Border>
+
+            <!-- Tarjeta Crear perfil -->
+            <Border Background="#141414"
+                    CornerRadius="8"
+                    Padding="20"
+                    BorderBrush="#222"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Crear perfil"
+                               Foreground="White"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Introduce los datos de tu perfil"
+                               Foreground="#B3B3B3"
+                               FontSize="12"
+                               Margin="0,0,0,12"/>
+
+                    <!-- Avatar + Subir -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
+                        <Border Width="72" Height="72" Background="#101010" CornerRadius="6" BorderBrush="#2A2A2A" BorderThickness="1" HorizontalAlignment="Left">
+                            <Viewbox Stretch="Uniform">
+                                <TextBlock Text="Avatar" Foreground="#7A7A7A" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11"/>
+                            </Viewbox>
+                        </Border>
+                        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                            <Button Content="Subir avatar" Style="{StaticResource EpicButtonStyle}" Width="160" Height="36"/>
+                            <TextBlock Text="Tamaño recomendado: 256x256. JPG, PNG." Foreground="#7A7A7A" FontSize="11" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Nombre de usuario -->
+                    <TextBlock Text="Nombre de usuario" Foreground="#B3B3B3" FontSize="12" Margin="4,0,0,4"/>
+                    <TextBox x:Name="txtUsername" Margin="0,0,0,10"/>
+
+                    <!-- Nombre visible -->
+                    <TextBlock Text="Nombre visible" Foreground="#B3B3B3" FontSize="12" Margin="4,0,0,4"/>
+                    <TextBox x:Name="txtDisplayName" Margin="0,0,0,10"/>
+
+                    <!-- Correo electrónico -->
+                    <TextBlock Text="Correo electrónico" Foreground="#B3B3B3" FontSize="12" Margin="4,0,0,4"/>
+                    <TextBox x:Name="txtEmail" Margin="0,0,0,10"/>
+
+                    <!-- Contraseña -->
+                    <TextBlock Text="Contraseña" Foreground="#B3B3B3" FontSize="12" Margin="4,0,0,4"/>
+                    <PasswordBox x:Name="pbPassword" Margin="0,0,0,10"/>
+
+                    <!-- Confirmar contraseña -->
+                    <TextBlock Text="Confirmar contraseña" Foreground="#B3B3B3" FontSize="12" Margin="4,0,0,4"/>
+                    <PasswordBox x:Name="pbConfirmPassword" Margin="0,0,0,12"/>
+
+                    <!-- Preferencias -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
+                        <CheckBox x:Name="chkNewsletter" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock Foreground="#B3B3B3" FontSize="12" VerticalAlignment="Center">Quiero recibir novedades y ofertas</TextBlock>
+                    </StackPanel>
+
+                    <!-- Botones -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,8,0,0">
+                        <Button x:Name="btnCreate" Content="Crear perfil" Style="{StaticResource EpicButtonStyle}" Width="180"/>
+                        <Button x:Name="btnCancel" Content="Volver" Style="{StaticResource EpicGhostButton}" Width="120" Margin="12,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Nota legal -->
+                    <TextBlock Text="Al crear una cuenta aceptas los Términos y Condiciones de Epic Games."
+                               Foreground="#7A7A7A"
+                               FontSize="11"
+                               Margin="0,12,0,0"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>
